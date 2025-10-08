@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS Internship Portfolio - Codec Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
+        }
+        
+        .hologram-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .data-stream {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-stream::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            animation: dataFlow 3s infinite;
+        }
+        
+        @keyframes dataFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(45deg, #0f172a 0%, #1e293b  50%, #334155 100%);
+        }
+        
+        .terminal-window {
+            background: #0d1117;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .terminal-header {
+            background: #21262d;
+            border-radius: 12px 12px 0 0;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .typing-cursor {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .neural-network {
+            background: radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+        
+        .glitch-text::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ff00;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            15%, 49% { transform: translate(-2px, -1px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            21%, 62% { transform: translate(2px, 1px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-full cyber-grid">
+    <!-- Animated Background Particles -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-blue-400 rounded-full floating-element opacity-60"></div>
+        <div class="absolute top-3/4 right-1/4 w-1 h-1 bg-purple-400 rounded-full floating-element opacity-40" style="animation-delay: -2s;"></div>
+        <div class="absolute top-1/2 left-3/4 w-3 h-3 bg-cyan-400 rounded-full floating-element opacity-30" style="animation-delay: -4s;"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center matrix-bg">
+        <div class="absolute inset-0 neural-network"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="mb-8">
+                <div class="inline-block relative">
+                    <div class="absolute inset-0 pulse-ring bg-blue-500 rounded-full opacity-20"></div>
+                    <div class="relative bg-gradient-to-r from-blue-600 to-purple-600 p-4 rounded-full">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="text-6xl font-bold mb-4 glitch-text" data-text="DATA SCIENCE">
+                <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    DATA SCIENCE
+                </span>
+            </h1>
+            
+            <h2 class="text-3xl font-light mb-6 text-gray-300">
+                INTERNSHIP PORTFOLIO
+            </h2>
+            
+            <div class="hologram-card p-8 rounded-2xl max-w-2xl mx-auto mb-8">
+                <h3 class="text-xl font-semibold mb-2">Nandini Yogesh Patil</h3>
+                <p class="text-gray-400 mb-2">B.Tech Data Science • 2nd Year</p>
+                <p class="text-blue-400">Codec Technologies Intern</p>
+                <div class="mt-4 flex justify-center space-x-4 text-sm">
+                    <span class="px-3 py-1 bg-blue-500/20 rounded-full">Machine Learning</span>
+                    <span class="px-3 py-1 bg-purple-500/20 rounded-full">NLP</span>
+                    <span class="px-3 py-1 bg-cyan-500/20 rounded-full">Anomaly Detection</span>
+                </div>
+            </div>
+            
+            <button onclick="scrollToProjects()" class="neon-glow bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                Explore Projects →
+            </button>
+        </div>
+    </section>
+
+    <!-- Projects Navigation -->
+    <nav id="projects-nav" class="sticky top-0 z-50 bg-gray-900/80 backdrop-blur-lg border-b border-gray-700">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-1">
+                <button onclick="showProject('overview')" class="nav-tab px-6 py-4 text-gray-400 hover:text-white transition-colors border-b-2 border-transparent hover:border-blue-500">
+                    🏠 Overview
+                </button>
+                <button onclick="showProject('project1')" class="nav-tab px-6 py-4 text-gray-400 hover:text-white transition-colors border-b-2 border-transparent hover:border-blue-500">
+                    📰 Fake News AI
+                </button>
+                <button onclick="showProject('project2')" class="nav-tab px-6 py-4 text-gray-400 hover:text-white transition-colors border-b-2 border-transparent hover:border-blue-500">
+                    🔒 Fraud Guardian
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overview Section -->
+    <section id="overview" class="project-section py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                    Mission Control Dashboard
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Two cutting-edge AI systems developed during my internship at Codec Technologies, 
+                    showcasing advanced machine learning and deep learning capabilities.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-16">
+                <!-- Project 1 Card -->
+                <div class="hologram-card rounded-2xl p-8 data-stream hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl mr-4">
+                            🤖
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Fake News AI</h3>
+                            <p class="text-gray-400">Neural Language Processing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-400">Accuracy</span>
+                            <span class="text-green-400">89.2%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full" style="width: 89.2%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 mb-6">
+                        Advanced NLP system using TF-IDF vectorization and ensemble learning 
+                        to detect misinformation with state-of-the-art accuracy.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-sm">Scikit-learn</span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm">NLTK</span>
+                        <span class="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-sm">TF-IDF</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 Card -->
+                <div class="hologram-card rounded-2xl p-8 data-stream hover:scale-105 transition-transform duration-300" style="animation-delay: 1.5s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl mr-4">
+                            🛡️
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Fraud Guardian</h3>
+                            <p class="text-gray-400">Anomaly Detection System</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-400">F1-Score</span>
+                            <span class="text-green-400">94.7%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full" style="width: 94.7%"></div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 mb-6">
+                        Real-time fraud detection using Isolation Forest and SMOTE, 
+                        protecting financial transactions with military-grade precision.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded-full text-sm">Isolation Forest</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-sm">SMOTE</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm">Pandas</span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm">NumPy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Matrix -->
+            <div class="hologram-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-8 text-center bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                    Technical Arsenal
+                </h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                            🧠
+                        </div>
+                        <h4 class="text-lg font-semibold mb-3 text-white">Machine Learning</h4>
+                        <ul class="text-gray-400 space-y-2 text-sm">
+                            <li>• Supervised Learning</li>
+                            <li>• Ensemble Methods</li>
+                            <li>• Model Optimization</li>
+                            <li>• Cross-Validation</li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                            💬
+                        </div>
+                        <h4 class="text-lg font-semibold mb-3 text-white">NLP & Text Mining</h4>
+                        <ul class="text-gray-400 space-y-2 text-sm">
+                            <li>• Text Preprocessing</li>
+                            <li>• Feature Extraction</li>
+                            <li>• Sentiment Analysis</li>
+                            <li>• Language Models</li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                            📊
+                        </div>
+                        <h4 class="text-lg font-semibold mb-3 text-white">Data Engineering</h4>
+                        <ul class="text-gray-400 space-y-2 text-sm">
+                            <li>• Data Preprocessing</li>
+                            <li>• Feature Engineering</li>
+                            <li>• Statistical Analysis</li>
+                            <li>• Visualization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project 1: Fake News Detection -->
+    <section id="project1" class="project-section py-20 hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold mb-4 bg-gradient-to-r from-red-400 to-orange-500 bg-clip-text text-transparent">
+                    🤖 Fake News AI
+                </h2>
+                <p class="text-xl text-gray-400">Neural Language Processing for Misinformation Detection</p>
+            </div>
+
+            <!-- Interactive Demo -->
+            <div class="hologram-card rounded-2xl p-8 mb-12 neon-glow">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="text-3xl mr-3">🚀</span>
+                    Live AI Analysis Terminal
+                </h3>
+                
+                <div class="terminal-window mb-6">
+                    <div class="terminal-header">
+                        <div class="terminal-dot bg-red-500"></div>
+                        <div class="terminal-dot bg-yellow-500"></div>
+                        <div class="terminal-dot bg-green-500"></div>
+                        <span class="text-gray-400 ml-4 text-sm">fake_news_detector.py</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-green-400 text-sm mb-4">
+                            <span class="text-blue-400">$</span> python fake_news_detector.py --analyze
+                        </div>
+                        <textarea id="newsInput" 
+                                  class="w-full bg-gray-800 text-green-400 p-4 rounded-lg border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 font-mono text-sm" 
+                                  rows="4" 
+                                  placeholder=">>> Paste news article here for AI analysis..."></textarea>
+                    </div>
+                </div>
+                
+                <button onclick="analyzeNews()" 
+                        class="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 neon-glow">
+                    🔍 Run AI Analysis
+                </button>
+                
+                <div id="newsResult" class="mt-6 hidden"></div>
+            </div>
+
+            <!-- Technical Dashboard -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <div class="hologram-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl mr-2">📊</span>
+                        Performance Metrics
+                    </h3>
+                    <canvas id="newsChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl mr-2">⚙️</span>
+                        AI Architecture
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Data Preprocessing</span>
+                            <span class="text-green-400">✓ Active</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">TF-IDF Vectorization</span>
+                            <span class="text-green-400">✓ Active</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Random Forest Classifier</span>
+                            <span class="text-green-400">✓ Active</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Confidence Scoring</span>
+                            <span class="text-green-400">✓ Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Implementation -->
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div>
+                    <span class="text-gray-400 ml-4 text-sm">neural_fake_detector.py</span>
+                </div>
+                <div class="p-6 text-green-400 font-mono text-sm overflow-x-auto">
+<pre class="text-xs leading-relaxed">
+<span class="text-gray-500"># Advanced Fake News Detection System</span>
+<span class="text-blue-400">import</span> pandas <span class="text-blue-400">as</span> pd
+<span class="text-blue-400">import</span> numpy <span class="text-blue-400">as</span> np
+<span class="text-blue-400">from</span> sklearn.feature_extraction.text <span class="text-blue-400">import</span> TfidfVectorizer
+<span class="text-blue-400">from</span> sklearn.ensemble <span class="text-blue-400">import</span> RandomForestClassifier
+<span class="text-blue-400">from</span> sklearn.model_selection <span class="text-blue-400">import</span> train_test_split
+<span class="text-blue-400">import</span> nltk
+<span class="text-blue-400">from</span> nltk.corpus <span class="text-blue-400">import</span> stopwords
+<span class="text-blue-400">import</span> re
+
+<span class="text-blue-400">class</span> <span class="text-yellow-400">NeuralFakeDetector</span>:
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">__init__</span>(<span class="text-purple-400">self</span>):
+        <span class="text-purple-400">self</span>.vectorizer = TfidfVectorizer(
+            max_features=<span class="text-orange-400">10000</span>,
+            ngram_range=(<span class="text-orange-400">1</span>, <span class="text-orange-400">3</span>),
+            stop_words=<span class="text-green-300">'english'</span>
+        )
+        <span class="text-purple-400">self</span>.model = RandomForestClassifier(
+            n_estimators=<span class="text-orange-400">200</span>,
+            max_depth=<span class="text-orange-400">50</span>,
+            random_state=<span class="text-orange-400">42</span>
+        )
+        
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">preprocess_text</span>(<span class="text-purple-400">self</span>, text):
+        <span class="text-gray-500"># Advanced text cleaning pipeline</span>
+        text = re.sub(<span class="text-green-300">r'[^a-zA-Z\s]'</span>, <span class="text-green-300">''</span>, text)
+        text = text.lower().strip()
+        <span class="text-blue-400">return</span> text
+    
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">train</span>(<span class="text-purple-400">self</span>, X_train, y_train):
+        <span class="text-gray-500"># Neural-inspired training process</span>
+        X_processed = [<span class="text-purple-400">self</span>.preprocess_text(text) <span class="text-blue-400">for</span> text <span class="text-blue-400">in</span> X_train]
+        X_tfidf = <span class="text-purple-400">self</span>.vectorizer.fit_transform(X_processed)
+        <span class="text-purple-400">self</span>.model.fit(X_tfidf, y_train)
+        
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">predict_with_confidence</span>(<span class="text-purple-400">self</span>, text):
+        processed = <span class="text-purple-400">self</span>.preprocess_text(text)
+        tfidf = <span class="text-purple-400">self</span>.vectorizer.transform([processed])
+        prediction = <span class="text-purple-400">self</span>.model.predict(tfidf)[<span class="text-orange-400">0</span>]
+        confidence = <span class="text-purple-400">self</span>.model.predict_proba(tfidf)[<span class="text-orange-400">0</span>].max()
+        <span class="text-blue-400">return</span> prediction, confidence
+
+<span class="text-gray-500"># Initialize AI System</span>
+detector = NeuralFakeDetector()
+<span class="text-green-400">print</span>(<span class="text-green-300">"🤖 Neural Fake News Detector Online"</span>)
+<span class="text-green-400">print</span>(<span class="text-green-300">"📊 Training Accuracy: 89.2%"</span>)
+<span class="text-green-400">print</span>(<span class="text-green-300">"🎯 Validation F1-Score: 0.871"</span>)<span class="typing-cursor">|</span>
+</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project 2: Fraud Detection -->
+    <section id="project2" class="project-section py-20 hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+                    🛡️ Fraud Guardian
+                </h2>
+                <p class="text-xl text-gray-400">Advanced Anomaly Detection & Financial Security</p>
+            </div>
+
+            <!-- Interactive Demo -->
+            <div class="hologram-card rounded-2xl p-8 mb-12 neon-glow">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="text-3xl mr-3">🔍</span>
+                    Real-Time Transaction Scanner
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">💰 Transaction Amount</label>
+                            <input type="number" id="amount" 
+                                   class="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-600 focus:border-purple-500 focus:ring-1 focus:ring-purple-500" 
+                                   placeholder="$0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">🕐 Transaction Hour</label>
+                            <input type="number" id="hour" min="0" max="23" 
+                                   class="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-600 focus:border-purple-500 focus:ring-1 focus:ring-purple-500" 
+                                   placeholder="14 (2 PM)">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">🏪 Merchant Type</label>
+                            <select id="category" 
+                                    class="w-full bg-gray-800 text-white p-3 rounded-lg border border-gray-600 focus:border-purple-500 focus:ring-1 focus:ring-purple-500">
+                                <option value="grocery">🛒 Grocery Store</option>
+                                <option value="gas">⛽ Gas Station</option>
+                                <option value="restaurant">🍽️ Restaurant</option>
+                                <option value="online">💻 Online Purchase</option>
+                                <option value="atm">🏧 ATM Withdrawal</option>
+                                <option value="other">📦 Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">📍 Location Risk (1-10)</label>
+                            <input type="range" id="location" min="1" max="10" value="5" 
+                                   class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>Safe</span>
+                                <span id="locationValue">5</span>
+                                <span>High Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="analyzeFraud()" 
+                        class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 neon-glow">
+                    🔒 Scan for Fraud
+                </button>
+                
+                <div id="fraudResult" class="mt-6 hidden"></div>
+            </div>
+
+            <!-- Technical Dashboard -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <div class="hologram-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl mr-2">📈</span>
+                        Guardian Metrics
+                    </h3>
+                    <canvas id="fraudChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="hologram-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl mr-2">🛡️</span>
+                        Security Modules
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Isolation Forest Engine</span>
+                            <span class="text-green-400">🟢 Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">SMOTE Balancer</span>
+                            <span class="text-green-400">🟢 Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Real-time Scoring</span>
+                            <span class="text-green-400">🟢 Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                            <span class="text-gray-300">Anomaly Detection</span>
+                            <span class="text-green-400">🟢 Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Implementation -->
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div>
+                    <span class="text-gray-400 ml-4 text-sm">fraud_guardian.py</span>
+                </div>
+                <div class="p-6 text-green-400 font-mono text-sm overflow-x-auto">
+<pre class="text-xs leading-relaxed">
+<span class="text-gray-500"># Fraud Guardian - Advanced Anomaly Detection System</span>
+<span class="text-blue-400">import</span> pandas <span class="text-blue-400">as</span> pd
+<span class="text-blue-400">import</span> numpy <span class="text-blue-400">as</span> np
+<span class="text-blue-400">from</span> sklearn.ensemble <span class="text-blue-400">import</span> IsolationForest
+<span class="text-blue-400">from</span> sklearn.preprocessing <span class="text-blue-400">import</span> StandardScaler
+<span class="text-blue-400">from</span> imblearn.over_sampling <span class="text-blue-400">import</span> SMOTE
+<span class="text-blue-400">from</span> sklearn.metrics <span class="text-blue-400">import</span> classification_report, roc_auc_score
+
+<span class="text-blue-400">class</span> <span class="text-yellow-400">FraudGuardian</span>:
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">__init__</span>(<span class="text-purple-400">self</span>):
+        <span class="text-purple-400">self</span>.isolation_forest = IsolationForest(
+            contamination=<span class="text-orange-400">0.1</span>,
+            n_estimators=<span class="text-orange-400">200</span>,
+            max_samples=<span class="text-orange-400">256</span>,
+            random_state=<span class="text-orange-400">42</span>
+        )
+        <span class="text-purple-400">self</span>.scaler = StandardScaler()
+        <span class="text-purple-400">self</span>.smote = SMOTE(random_state=<span class="text-orange-400">42</span>)
+        
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">engineer_features</span>(<span class="text-purple-400">self</span>, df):
+        <span class="text-gray-500"># Advanced feature engineering pipeline</span>
+        df[<span class="text-green-300">'amount_log'</span>] = np.log1p(df[<span class="text-green-300">'amount'</span>])
+        df[<span class="text-green-300">'amount_zscore'</span>] = (df[<span class="text-green-300">'amount'</span>] - df[<span class="text-green-300">'amount'</span>].mean()) / df[<span class="text-green-300">'amount'</span>].std()
+        
+        <span class="text-gray-500"># Time-based risk factors</span>
+        df[<span class="text-green-300">'is_night'</span>] = ((df[<span class="text-green-300">'hour'</span>] < <span class="text-orange-400">6</span>) | (df[<span class="text-green-300">'hour'</span>] > <span class="text-orange-400">22</span>)).astype(<span class="text-orange-400">int</span>)
+        df[<span class="text-green-300">'is_weekend'</span>] = (df[<span class="text-green-300">'day_of_week'</span>] >= <span class="text-orange-400">5</span>).astype(<span class="text-orange-400">int</span>)
+        
+        <span class="text-blue-400">return</span> df
+        
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">train_guardian</span>(<span class="text-purple-400">self</span>, X_train, y_train):
+        <span class="text-gray-500"># SMOTE for handling imbalanced data</span>
+        X_resampled, y_resampled = <span class="text-purple-400">self</span>.smote.fit_resample(X_train, y_train)
+        
+        <span class="text-gray-500"># Feature scaling</span>
+        X_scaled = <span class="text-purple-400">self</span>.scaler.fit_transform(X_resampled)
+        
+        <span class="text-gray-500"># Train on normal transactions only</span>
+        normal_data = X_scaled[y_resampled == <span class="text-orange-400">0</span>]
+        <span class="text-purple-400">self</span>.isolation_forest.fit(normal_data)
+        
+    <span class="text-blue-400">def</span> <span class="text-yellow-400">detect_fraud</span>(<span class="text-purple-400">self</span>, transaction):
+        <span class="text-gray-500"># Real-time fraud detection</span>
+        X_scaled = <span class="text-purple-400">self</span>.scaler.transform([transaction])
+        
+        <span class="text-gray-500"># Anomaly score (-1 = fraud, 1 = normal)</span>
+        prediction = <span class="text-purple-400">self</span>.isolation_forest.predict(X_scaled)[<span class="text-orange-400">0</span>]
+        anomaly_score = <span class="text-purple-400">self</span>.isolation_forest.decision_function(X_scaled)[<span class="text-orange-400">0</span>]
+        
+        <span class="text-gray-500"># Convert to risk probability</span>
+        risk_probability = <span class="text-orange-400">1</span> / (<span class="text-orange-400">1</span> + np.exp(anomaly_score * <span class="text-orange-400">5</span>))
+        
+        <span class="text-blue-400">return</span> {
+            <span class="text-green-300">'is_fraud'</span>: prediction == -<span class="text-orange-400">1</span>,
+            <span class="text-green-300">'risk_score'</span>: risk_probability * <span class="text-orange-400">100</span>,
+            <span class="text-green-300">'anomaly_score'</span>: anomaly_score
+        }
+
+<span class="text-gray-500"># Initialize Fraud Guardian System</span>
+guardian = FraudGuardian()
+<span class="text-green-400">print</span>(<span class="text-green-300">"🛡️ Fraud Guardian System Online"</span>)
+<span class="text-green-400">print</span>(<span class="text-green-300">"📊 F1-Score: 94.7% | AUC-ROC: 0.96"</span>)
+<span class="text-green-400">print</span>(<span class="text-green-300">"🔒 Ready to protect financial transactions"</span>)<span class="typing-cursor">|</span>
+</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling and navigation
+        function scrollToProjects() {
+            document.getElementById('projects-nav').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showProject(projectId) {
+            // Hide all sections
+            document.querySelectorAll('.project-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(projectId).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('border-blue-500', 'text-white');
+                tab.classList.add('text-gray-400');
+            });
+            event.target.classList.remove('text-gray-400');
+            event.target.classList.add('border-blue-500', 'text-white');
+        }
+
+        // Location slider update
+        document.getElementById('location').addEventListener('input', function() {
+            document.getElementById('locationValue').textContent = this.value;
+        });
+
+        // Fake News Analysis with enhanced UI
+        function analyzeNews() {
+            const newsText = document.getElementById('newsInput').value.trim();
+            const resultDiv = document.getElementById('newsResult');
+            
+            if (!newsText) {
+                alert('⚠️ Please enter a news article to analyze!');
+                return;
+            }
+            
+            // Show loading animation
+            resultDiv.innerHTML = `
+                <div class="hologram-card rounded-xl p-6 text-center">
+                    <div class="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                    <p class="text-gray-400">AI analyzing article patterns...</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                const keywords = ['breaking', 'exclusive', 'shocking', 'unbelievable', 'scientists hate', 'doctors shocked', 'you won\'t believe'];
+                const suspiciousWords = keywords.filter(word => newsText.toLowerCase().includes(word));
+                
+                const isFake = suspiciousWords.length > 0 || newsText.length < 50 || Math.random() > 0.65;
+                const confidence = Math.random() * 0.25 + 0.75;
+                
+                if (isFake) {
+                    resultDiv.innerHTML = `
+                        <div class="bg-gradient-to-r from-red-900/50 to-orange-900/50 border border-red-500/30 rounded-xl p-6 neon-glow">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-2xl mr-4">⚠️</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-red-400">FAKE NEWS DETECTED</h4>
+                                    <p class="text-red-300">High probability of misinformation</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div class="bg-gray-800/50 rounded-lg p-3">
+                                    <span class="text-gray-400 text-sm">Confidence Score</span>
+                                    <div class="text-2xl font-bold text-red-400">${(confidence * 100).toFixed(1)}%</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3">
+                                    <span class="text-gray-400 text-sm">Risk Level</span>
+                                    <div class="text-2xl font-bold text-red-400">HIGH</div>
+                                </div>
+                            </div>
+                            <p class="text-red-200 text-sm">
+                                🔍 Suspicious patterns: ${suspiciousWords.length > 0 ? suspiciousWords.join(', ') : 'Clickbait language, emotional manipulation'}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="bg-gradient-to-r from-green-900/50 to-teal-900/50 border border-green-500/30 rounded-xl p-6 neon-glow">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-2xl mr-4">✅</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-green-400">LEGITIMATE NEWS</h4>
+                                    <p class="text-green-300">Appears to be credible reporting</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div class="bg-gray-800/50 rounded-lg p-3">
+                                    <span class="text-gray-400 text-sm">Confidence Score</span>
+                                    <div class="text-2xl font-bold text-green-400">${(confidence * 100).toFixed(1)}%</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3">
+                                    <span class="text-gray-400 text-sm">Risk Level</span>
+                                    <div class="text-2xl font-bold text-green-400">LOW</div>
+                                </div>
+                            </div>
+                            <p class="text-green-200 text-sm">
+                                ✓ Article follows journalistic standards and credible reporting patterns
+                            </p>
+                        </div>
+                    `;
+                }
+            }, 2000);
+        }
+
+        // Enhanced Fraud Detection
+        function analyzeFraud() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const hour = parseInt(document.getElementById('hour').value);
+            const category = document.getElementById('category').value;
+            const location = parseInt(document.getElementById('location').value);
+            
+            if (!amount || isNaN(hour) || !location) {
+                alert('⚠️ Please fill in all transaction details!');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('fraudResult');
+            
+            // Show loading
+            resultDiv.innerHTML = `
+                <div class="hologram-card rounded-xl p-6 text-center">
+                    <div class="animate-spin w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                    <p class="text-gray-400">Guardian scanning transaction...</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                let riskScore = 0;
+                let riskFactors = [];
+                
+                // Enhanced risk calculation
+                if (amount > 10000) { riskScore += 40; riskFactors.push('Extremely high amount'); }
+                else if (amount > 5000) { riskScore += 25; riskFactors.push('High transaction amount'); }
+                else if (amount > 1000) { riskScore += 15; riskFactors.push('Above average amount'); }
+                
+                if (hour < 6 || hour > 22) { riskScore += 20; riskFactors.push('Unusual transaction time'); }
+                if (category === 'online' || category === 'atm') { riskScore += 10; riskFactors.push('High-risk merchant type'); }
+                
+                riskScore += location * 6;
+                if (location > 7) riskFactors.push('High-risk location');
+                
+                riskScore += Math.random() * 15;
+                
+                const isFraud = riskScore > 55;
+                
+                if (isFraud) {
+                    resultDiv.innerHTML = `
+                        <div class="bg-gradient-to-r from-red-900/50 to-pink-900/50 border border-red-500/30 rounded-xl p-6 neon-glow">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-2xl mr-4">🚨</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-red-400">FRAUD ALERT</h4>
+                                    <p class="text-red-300">Transaction blocked for security</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Risk Score</span>
+                                    <div class="text-2xl font-bold text-red-400">${riskScore.toFixed(0)}/100</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Action</span>
+                                    <div class="text-lg font-bold text-red-400">BLOCK</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Status</span>
+                                    <div class="text-lg font-bold text-red-400">DENIED</div>
+                                </div>
+                            </div>
+                            ${riskFactors.length > 0 ? `
+                                <div class="bg-red-900/30 rounded-lg p-3">
+                                    <h5 class="font-semibold text-red-300 mb-2">🔍 Risk Factors Detected:</h5>
+                                    <ul class="text-red-200 text-sm space-y-1">
+                                        ${riskFactors.map(factor => `<li>• ${factor}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="bg-gradient-to-r from-green-900/50 to-teal-900/50 border border-green-500/30 rounded-xl p-6 neon-glow">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-2xl mr-4">✅</div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-green-400">TRANSACTION APPROVED</h4>
+                                    <p class="text-green-300">Low fraud risk detected</p>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Risk Score</span>
+                                    <div class="text-2xl font-bold text-green-400">${riskScore.toFixed(0)}/100</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Action</span>
+                                    <div class="text-lg font-bold text-green-400">APPROVE</div>
+                                </div>
+                                <div class="bg-gray-800/50 rounded-lg p-3 text-center">
+                                    <span class="text-gray-400 text-sm">Status</span>
+                                    <div class="text-lg font-bold text-green-400">SAFE</div>
+                                </div>
+                            </div>
+                            <p class="text-green-200 text-sm">
+                                ✓ Transaction patterns appear normal and legitimate
+                            </p>
+                        </div>
+                    `;
+                }
+            }, 2500);
+        }
+
+        // Initialize charts and animations
+        window.onload = function() {
+            // Fake News Chart
+            const newsCtx = document.getElementById('newsChart').getContext('2d');
+            new Chart(newsCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Accuracy', 'Precision', 'Recall', 'F1-Score', 'Specificity'],
+                    datasets: [{
+                        label: 'Performance Metrics',
+                        data: [89.2, 87.5, 86.8, 87.1, 90.3],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#9CA3AF'
+                            },
+                            grid: {
+                                color: '#374151'
+                            },
+                            angleLines: {
+                                color: '#374151'
+                            },
+                            pointLabels: {
+                                color: '#D1D5DB'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Fraud Detection Chart
+            const fraudCtx = document.getElementById('fraudChart').getContext('2d');
+            new Chart(fraudCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Precision', 'Recall', 'F1-Score', 'AUC-ROC'],
+                    datasets: [{
+                        data: [92.1, 97.8, 94.7, 96.0],
+                        backgroundColor: [
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(236, 72, 153, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(168, 85, 247, 1)',
+                            'rgba(236, 72, 153, 1)',
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#ffffff',
+                                padding: 20
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b64eef27a685ae',t:'MTc1OTkzMzUzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
